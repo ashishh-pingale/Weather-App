@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Weather App</h1>
+            <p class="app-subtitle">Check the current weather</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form class="search-form" onsubmit="return false;">
+                <input type="text" class="search-input" placeholder="Enter city..." aria-label="City name" />
+                <button type="submit" class="search-btn" aria-label="Search">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Search</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Status Messages (Toggled via JS later) -->
+        <div class="status-message loading-state hidden">
+            <div class="spinner"></div>
+            <p>Loading weather...</p>
+        </div>
+
+        <div class="status-message error-state hidden">
+            <p>City not found. Please try again.</p>
+        </div>
+
+        <!-- Main Weather Card -->
+        <main class="weather-card">
+            <div class="location-info">
+                <h2 class="city-name">Pune, IN</h2>
+                <p class="weather-condition">Clear</p>
+            </div>
+
+            <div class="primary-weather">
+                <!-- Weather Icon -->
+                <div class="weather-icon-wrapper">
+                    <svg class="weather-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </div>
+                <div class="temp-display">
+                    <span class="temperature">28°C</span>
+                    <span class="feels-like">Feels like 30°C</span>
+                </div>
+            </div>
+
+            <!-- Secondary Metrics -->
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">Humidity</span>
+                    <span class="detail-value">65%</span>
+                </div>
+                <div class="detail-divider"></div>
+                <div class="detail-item">
+                    <span class="detail-label">Wind Speed</span>
+                    <span class="detail-value">12 km/h</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
