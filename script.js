@@ -1,89 +1,78 @@
-//DOM
-
-const searchForm = document.querySelector(".search-form")
+const SearchForm = document.querySelector(".search-form")
 const SearchInput = document.querySelector(".search-input")
 const SearchButton = document.querySelector(".search-btn")
 
-const weatherCard = document.querySelector(".weather-card");
+// const weatherCard = document.querySelector(".weather-card");
 const cityName = document.querySelector(".city-name");
 const weatherCondition = document.querySelector(".weather-condition");
 const temperature = document.querySelector(".temperature");
 const feelsLike = document.querySelector(".feels-like");
 const humidity = document.querySelector(".detail-item:first-child .detail-value");
 const windSpeed = document.querySelector(".detail-item:last-child .detail-value");
-const weatherIcon = document.querySelector(".weather-icon");
+// const weatherIcon = document.querySelector(".weather-icon");
 
 const loadingState = document.querySelector(".loading-state");
 const errorState = document.querySelector(".error-state");
 
 
-
-// FUNCTIONS
-
-searchForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+SearchForm.addEventListener("submit", async function (event) {
+    event.preventDefault()
     loadingState.classList.remove("hidden")
-    const city = SearchInput.value.trim();
-    console.log(city);
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en&format=json`
 
-    fetch(url)
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            if (!data.results || data.results.length === 0) {
-                loadingState.classList.add("hidden");
-                errorState.classList.remove("hidden");
-                return;
+    try {
+        const city = SearchInput.value.trim();
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en&format=json`;
+        const response = await fetch(url);
+        const data = await response.json();
 
-            }
-            errorState.classList.add("hidden");
-            const latitude = data.results[0].latitude;
-            const longitude = data.results[0].longitude;
+        if (!data.results || data.results.length === 0) {
+            loadingState.classList.add("hidden");
+            errorState.classList.remove("hidden");
+            return;
 
-            const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`;
+        }
+        errorState.classList.add("hidden");
+        const longitude = data.results[0].longitude;
+        const latitude = data.results[0].latitude;
+        console.log(longitude);
+        console.log(latitude);
 
-            fetch(weatherUrl)
-                .then(response => response.json())
-                .then(data => {
-                    const current = data.current;
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`;
 
-                    const temp = current.temperature_2m;
-                    const humidityValue = current.relative_humidity_2m;
-                    const feelsLikeValue = current.apparent_temperature;
-                    const wind = current.wind_speed_10m;
-                    const weatherCode = current.weather_code;
-                    const condition = GetWeatherCode(weatherCode)
-                    const icon = GetWeatherIcon(weatherCode)
-                    document.querySelector(".weather-icon").outerHTML =
-                        `<span class="weather-icon">${icon}</span>`;
-                    console.log(data);
-                    loadingState.classList.add("hidden")
+        const weatherResponse = await fetch(weatherUrl)
+        const weatherData = await weatherResponse.json()
+        console.log(weatherData);
 
+        const current = weatherData.current;
 
-                    cityName.textContent = `${city},IN`;
-                    temperature.textContent = `${temp}°C`;
-                    feelsLike.textContent = `Feels like ${feelsLikeValue}°C`;
-                    windSpeed.textContent = `${wind} Km/h`;
-                    humidity.textContent = `${humidityValue} %`;
-                    weatherCondition.textContent = `${condition}`;
-                    console.log(icon);
-                    // weatherIcon.textContent = `${icon}`
+        const temp = current.temperature_2m;
+        const humidityValue = current.relative_humidity_2m;
+        const feelsLikeValue = current.apparent_temperature;
+        const wind = current.wind_speed_10m;
+        const weatherCode = current.weather_code;
+        const condition = getWeatherCode(weatherCode)
+        const icon = getWeatherIcon(weatherCode)
+        document.querySelector(".weather-icon").outerHTML = `<span class="weather-icon">${icon}</span>`;
+        loadingState.classList.add("hidden")
 
+        cityName.textContent = `${city},IN`;
+        temperature.textContent = `${temp}°C`;
+        feelsLike.textContent = `Feels like ${feelsLikeValue}°C`;
+        windSpeed.textContent = `${wind} Km/h`;
+        humidity.textContent = `${humidityValue} %`;
+        weatherCondition.textContent = `${condition}`;
+    }
+    catch(error) {
+        loadingState.classList.add("hidden");
+        errorState.classList.remove("hidden");
+        console.error(error);
+    }
 
-
-                })
-
-                .catch(e => {
-                    console.log(e);
-                })
-
-        })
 
 
 })
 
-function GetWeatherCode(code) {
+function getWeatherCode(code) {
     if (code == 0) {
         return "Clear Sky"
     }
@@ -111,12 +100,12 @@ function GetWeatherCode(code) {
     if (code == 85 || code == 86) {
         return "Snow Showers"
     }
-    if (code == 95 || code == 99) {
+    if (code >= 95 && code <= 99) {
         return "Thunderstorm"
     }
 }
 
-function GetWeatherIcon(code) {
+function getWeatherIcon(code) {
     if (code == 0) {
         return "☀️"
     }
@@ -144,9 +133,8 @@ function GetWeatherIcon(code) {
     if (code == 85 || code == 86) {
         return "🌨️"
     }
-    if (code == 95 || code == 99) {
+    if (code >= 95 && code <= 99) {
         return "⛈️"
     }
 
 }
-
